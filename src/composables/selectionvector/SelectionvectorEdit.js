@@ -87,7 +87,13 @@ export function useSelectionvectorEdit() {
                 .get(url, { responseType: 'arraybuffer' })
                 .then((response) => {
                     const bytes = new Uint8Array(response.data);
-                    resolve(bytes.toBase64());
+
+                    resolve({
+                        name: matrix.name,
+                        data: bytes.toBase64()
+                    });
+
+                    //resolve(bytes.toBase64());
                 })
                 .catch((error) => {
                     reject(new Error(error.data));
