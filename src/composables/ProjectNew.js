@@ -19,11 +19,7 @@ export function useProjectNew() {
         project: (project) => (state.project = toRef(project)),
         screeningsheet: (screeningsheet) => (state.screeningsheet = toRef(screeningsheet)),
         selectionvector: (selectionvector) => (state.selectionvector = toRef(selectionvector)),
-        matrix: (matrix) => {
-            console.log("hala")
-            console.log(matrix)
-            state.matrix = toRef(matrix);
-        }
+        matrix: (matrix) => (state.matrix = toRef(matrix))
     };
 
     const actions = {
@@ -36,7 +32,6 @@ export function useProjectNew() {
                 matrix: toValue(state.matrix)
             };
 
-            console.log(data)
             return new Promise((resolve, reject) => {
                 return api
                     .post(toValue(state.catalog).project, data, {

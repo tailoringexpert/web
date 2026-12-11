@@ -1,5 +1,5 @@
 <script setup>
-import { inject, computed, watch } from 'vue';
+import { computed, inject, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useSelectionvectorDialog } from '@/composables/selectionvector/SelectionvectorDialog';
@@ -59,13 +59,32 @@ const onClose = () => {
             <Button :label="$t('close')" @click="onClose" />
         </template>
 
-        <DataTable :value="items" data-key="label" striped-rows scrollable scroll-height="400px" table-style="min-width: 50rem">
-            <template #loading>
-                {{ t('SelectionVectorDialog.loading') }}
-            </template>
 
-            <Column field="label" :header="t('SelectionVectorDialog.name')" />
-            <Column field="value" :header="t('SelectionVectorDialog.value')" />
-        </DataTable>
+        <Tabs>
+            <TabList>
+                <Tab value="selectionvector">Selectionvector</Tab>
+                <Tab value="matrix">Matrix</Tab>
+            </TabList>
+            <TabPanels>
+                <TabPanel value="selectionvector">
+                    <DataTable :value="items" data-key="label" striped-rows scrollable scroll-height="400px"
+                        table-style="min-width: 50rem">
+                        <template #loading>
+                            {{ t('SelectionVectorDialog.loading') }}
+                        </template>
+
+                        <Column field="label" :header="t('SelectionVectorDialog.name')" />
+                        <Column field="value" :header="t('SelectionVectorDialog.value')" />
+                    </DataTable>
+                </TabPanel>
+                <TabPanel value="matrix">
+                    Matrixname
+                    Download
+                </TabPanel>
+            </TabPanels>
+        </Tabs>
+
+
+
     </Dialog>
 </template>
